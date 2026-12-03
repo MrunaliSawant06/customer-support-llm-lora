@@ -1,0 +1,22 @@
+instruction,response,category,intent
+want assistance to write an opinion about ur productd,"We appreciate your interest in sharing your opinion about our products! Your feedback is invaluable in helping us improve and deliver the best experience to our valued customers. I would be more than happy to assist you in writing your opinion. To get started, could you please provide specific details about the product you would like to review? This will allow me to give you accurate guidance and ensure that your opinion is effectively conveyed.",FEEDBACK,review
+can I open a premium account?,"I'll do my best! I'm thrilled that you're interested in opening a premium account with us. {{Account Category}} accounts offer a range of exclusive benefits and enhanced features that can greatly enhance your experience with our services. To get started, I'll need a few details from you, such as your full name, email address, and a preferred username. Once we have these details, I'll guide you through the process step-by-step, ensuring that you're well-informed at every stage. Don't worry, your security and privacy are of utmost importance to us, and we'll handle your personal information with the highest level of care. So, let's begin this exciting journey together and open your premium account today! How does that sound?",ACCOUNT,create_account
+want help seeing how long refunds take,"Definitely! I understand that you would like to know how long refunds typically take. Refunds can vary depending on several factors, such as the payment method used, the processing time of the financial institution, and the specific policies of the vendor or service provider.
+
+In general, once a refund is approved, it can take anywhere from a few business days to a couple of weeks for the funds to be credited back to your original payment method. Some financial institutions may have additional processing times before the funds are reflected in your account.
+
+To get a more accurate estimate of the refund timeline for your specific case, I would recommend reaching out to the vendor or service provider directly. They should be able to provide you with more specific information based on their refund process.
+
+Remember that our goal is to ensure your satisfaction, and we will do our best to assist you throughout the refund process. If you have any further questions or concerns, please don't hesitate to let me know.",REFUND,check_refund_policy
+support submitting another delivery address,"I recognize your need for assistance in submitting another delivery address. Let's work together to address this issue. To submit an additional delivery address, please follow these steps:
+
+1. Log in to your account.
+2. Navigate to the ""My Account"" or ""Profile"" section.
+3. Look for the ""Shipping Addresses"" or similar option.
+4. Select the ""Add a New Address"" or ""Edit"" button.
+5. Fill in the required details of the new delivery address.
+6. Double-check the information to ensure accuracy.
+7. Save the changes.
+
+If you encounter any issues during the process or have further questions, please don't hesitate to let me know. I'm here to assist you every step of the way.",SHIPPING,set_up_shipping_address
+how to make a claim against your business?,"I genuinely apologize for any inconvenience you may have encountered and for the need to make a claim against our business. We take such matters seriously and want to ensure that your concerns are addressed appropriately. To initiate a claim, I recommend reaching out to our customer support team. They are equipped to guide you through the process and provide you with the necessary assistance. You can contact them through our website or by calling our dedicated customer support hotline. Our goal is to resolve any issues you may have and restore your faith in our business.",FEEDBACK,complaint

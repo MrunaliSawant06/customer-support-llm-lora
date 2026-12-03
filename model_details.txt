@@ -1,0 +1,13 @@
+MODEL DETAILS
+Pretrained model : Qwen/Qwen2.5-0.5B-Instruct (decoder-only transformer, 494M parameters)
+Architecture     : 24 layers, hidden size 896, 14 attention heads, 2 KV heads (GQA), MLP 4864 (SwiGLU), RMSNorm, RoPE
+Vocabulary       : 151,936 (byte-level BPE, Qwen2Tokenizer)
+Context length   : 32,768 tokens
+Fine-tuning      : LoRA (PEFT) via TRL SFTTrainer
+LoRA config      : r=16, alpha=32, dropout=0.05, target modules q_proj, v_proj
+Trainable params : 1,081,344 of 495,114,112 (0.2184%)
+Training setup   : 2 epochs, batch 4 x grad accum 4 (effective 16), lr 2e-4, max length 512, fp16 flag, T4 GPU
+Training time    : about 4 min 50 s (226 steps)
+Dataset          : Bitext customer-support dataset, 2000 rows (1800 train / 200 test)
+Results          : Perplexity 14.56 -> 2.85; eval loss 2.678 -> 1.047
+ROUGE-1/2/L      : 0.275/0.056/0.151 -> 0.424/0.150/0.255

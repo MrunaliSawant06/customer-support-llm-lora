@@ -1,0 +1,5 @@
+,Base,Fine-tuned
+rouge1,0.2747,0.4243
+rouge2,0.0563,0.1501
+rougeL,0.151,0.2553
+rougeLsum,0.1983,0.2827

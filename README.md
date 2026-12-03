@@ -1,209 +1,81 @@
----
-base_model: Qwen/Qwen2.5-0.5B-Instruct
-library_name: peft
-pipeline_tag: text-generation
-tags:
-- base_model:adapter:Qwen/Qwen2.5-0.5B-Instruct
-- lora
-- sft
-- transformers
-- trl
----
-
-# Model Card for Model ID
-
-<!-- Provide a quick summary of what the model is/does. -->
-
-
-
-## Model Details
-
-### Model Description
-
-<!-- Provide a longer summary of what this model is. -->
-
-
-
-- **Developed by:** [More Information Needed]
-- **Funded by [optional]:** [More Information Needed]
-- **Shared by [optional]:** [More Information Needed]
-- **Model type:** [More Information Needed]
-- **Language(s) (NLP):** [More Information Needed]
-- **License:** [More Information Needed]
-- **Finetuned from model [optional]:** [More Information Needed]
-
-### Model Sources [optional]
-
-<!-- Provide the basic links for the model. -->
-
-- **Repository:** [More Information Needed]
-- **Paper [optional]:** [More Information Needed]
-- **Demo [optional]:** [More Information Needed]
-
-## Uses
-
-<!-- Address questions around how the model is intended to be used, including the foreseeable users of the model and those affected by the model. -->
-
-### Direct Use
-
-<!-- This section is for the model use without fine-tuning or plugging into a larger ecosystem/app. -->
-
-[More Information Needed]
-
-### Downstream Use [optional]
-
-<!-- This section is for the model use when fine-tuned for a task, or when plugged into a larger ecosystem/app -->
-
-[More Information Needed]
-
-### Out-of-Scope Use
-
-<!-- This section addresses misuse, malicious use, and uses that the model will not work well for. -->
-
-[More Information Needed]
-
-## Bias, Risks, and Limitations
-
-<!-- This section is meant to convey both technical and sociotechnical limitations. -->
-
-[More Information Needed]
-
-### Recommendations
-
-<!-- This section is meant to convey recommendations with respect to the bias, risk, and technical limitations. -->
-
-Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations.
-
-## How to Get Started with the Model
-
-Use the code below to get started with the model.
-
-[More Information Needed]
-
-## Training Details
-
-### Training Data
-
-<!-- This should link to a Dataset Card, perhaps with a short stub of information on what the training data is all about as well as documentation related to data pre-processing or additional filtering. -->
-
-[More Information Needed]
-
-### Training Procedure
-
-<!-- This relates heavily to the Technical Specifications. Content here should link to that section when it is relevant to the training procedure. -->
-
-#### Preprocessing [optional]
-
-[More Information Needed]
-
-
-#### Training Hyperparameters
-
-- **Training regime:** [More Information Needed] <!--fp32, fp16 mixed precision, bf16 mixed precision, bf16 non-mixed precision, fp16 non-mixed precision, fp8 mixed precision -->
-
-#### Speeds, Sizes, Times [optional]
-
-<!-- This section provides information about throughput, start/end time, checkpoint size if relevant, etc. -->
-
-[More Information Needed]
-
-## Evaluation
-
-<!-- This section describes the evaluation protocols and provides the results. -->
-
-### Testing Data, Factors & Metrics
-
-#### Testing Data
-
-<!-- This should link to a Dataset Card if possible. -->
-
-[More Information Needed]
-
-#### Factors
-
-<!-- These are the things the evaluation is disaggregating by, e.g., subpopulations or domains. -->
-
-[More Information Needed]
-
-#### Metrics
-
-<!-- These are the evaluation metrics being used, ideally with a description of why. -->
-
-[More Information Needed]
-
-### Results
-
-[More Information Needed]
-
-#### Summary
-
-
-
-## Model Examination [optional]
-
-<!-- Relevant interpretability work for the model goes here -->
-
-[More Information Needed]
-
-## Environmental Impact
-
-<!-- Total emissions (in grams of CO2eq) and additional considerations, such as electricity usage, go here. Edit the suggested text below accordingly -->
-
-Carbon emissions can be estimated using the [Machine Learning Impact calculator](https://mlco2.github.io/impact#compute) presented in [Lacoste et al. (2019)](https://arxiv.org/abs/1910.09700).
-
-- **Hardware Type:** [More Information Needed]
-- **Hours used:** [More Information Needed]
-- **Cloud Provider:** [More Information Needed]
-- **Compute Region:** [More Information Needed]
-- **Carbon Emitted:** [More Information Needed]
-
-## Technical Specifications [optional]
-
-### Model Architecture and Objective
-
-[More Information Needed]
-
-### Compute Infrastructure
-
-[More Information Needed]
-
-#### Hardware
-
-[More Information Needed]
-
-#### Software
-
-[More Information Needed]
-
-## Citation [optional]
-
-<!-- If there is a paper or blog post introducing the model, the APA and Bibtex information for that should go in this section. -->
-
-**BibTeX:**
-
-[More Information Needed]
-
-**APA:**
-
-[More Information Needed]
-
-## Glossary [optional]
-
-<!-- If relevant, include terms and calculations in this section that can help readers understand the model or model card. -->
-
-[More Information Needed]
-
-## More Information [optional]
-
-[More Information Needed]
-
-## Model Card Authors [optional]
-
-[More Information Needed]
-
-## Model Card Contact
-
-[More Information Needed]
-### Framework versions
-
-- PEFT 0.21.2
+# Customer-Support LLM: LoRA Fine-Tuning of Qwen2.5-0.5B-Instruct
+
+**Author:** Mrunali Sawant | **PRN:** 202401120057 | **Roll No.:** 79 | **Batch:** A3
+
+Assignment 2: Individual Development of a Large Language Model (LLM) and Technical Presentation
+
+## Overview
+An open-source pretrained LLM (Qwen2.5-0.5B-Instruct) was fine-tuned with LoRA to answer customer-support questions in a support-agent tone. The model was evaluated against the untrained base model, deployed as a Gradio chat prototype and integrated with a LangChain agent (order-status lookup and calculator tools).
+
+## Model
+- **Base model:** Qwen/Qwen2.5-0.5B-Instruct (decoder-only transformer, 494M parameters, 24 layers, hidden size 896, 14 attention heads, 2 KV heads)
+- **Tokenizer:** Qwen2Tokenizer (byte-level BPE, vocabulary 151,936)
+- **Method:** LoRA (PEFT) with TRL SFTTrainer
+- **LoRA settings:** r = 16, alpha = 32, dropout = 0.05, target modules q_proj and v_proj
+- **Trainable parameters:** 1,081,344 of 495,114,112 (0.2184%)
+- **Training:** 2 epochs, effective batch size 16, learning rate 2e-4, max length 512, Google Colab T4 GPU (about 4 min 50 s)
+
+## Dataset
+- **Source:** [Bitext Customer Support LLM Chatbot Training Dataset](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset) (Hugging Face)
+- **Full size:** 26,872 rows (columns: instruction, response, category, intent, flags)
+- **Used:** 2,000 randomly sampled rows (seed 42), split into 1,800 train and 200 test
+- The data is synthetic and template-style (responses contain placeholders such as `{{Order Number}}`).
+
+## Results
+| Metric | Base model | Fine-tuned |
+|---|---|---|
+| Evaluation loss | 2.678 | 1.047 |
+| Perplexity | 14.56 | 2.85 |
+| Mean token accuracy | 56.3% | 72.4% |
+| ROUGE-1 | 0.2747 | 0.4243 |
+| ROUGE-2 | 0.0563 | 0.1501 |
+| ROUGE-L | 0.1510 | 0.2553 |
+| ROUGE-Lsum | 0.1983 | 0.2827 |
+
+ROUGE was computed on 50 test rows with greedy decoding.
+
+## Repository contents
+| File / folder | Description |
+|---|---|
+| `DLL_assignment_2.ipynb` | Full code: data, training, evaluation, Gradio demo, LangChain agent |
+| `my-support-llm/` | Trained LoRA adapter and tokenizer files |
+| `train_1800.csv`, `test_200.csv` | Training and test splits |
+| `dataset_sample_5_rows.csv` | Sample of 5 rows |
+| `finetuning_dataset_train_1800.txt` | Readable text version of the 1,800 training rows |
+| `model_details.txt` | Model, architecture and training details |
+| `loss_curve.png` | Training and validation loss curve |
+| `comparison_table.csv` | Base vs fine-tuned answers for 10 test prompts |
+| `base_outputs.json`, `ft_outputs.json` | Raw model outputs for the 10 test prompts |
+| `rouge_scores.csv` | ROUGE results |
+
+## Prototype and agent
+- **Gradio:** a web chat window (`gr.ChatInterface`) running the fine-tuned model, launched from the notebook with a public share link.
+- **LangChain agent:** two tools (`order_status` with a mock order database, and `calculator`), a LangChain LLM wrapper around the fine-tuned model, and a rule-based router. Version 1 let the LLM write the reply from the tool result and was unreliable. Version 2 (final) uses a fixed template for tool answers and the LLM for general questions.
+
+## How to run
+1. Open `DLL_assignment_2.ipynb` in Google Colab and select a **T4 GPU** (Runtime > Change runtime type).
+2. Run the cells from top to bottom.
+
+To load the saved adapter in your own code:
+```python
+from transformers import AutoTokenizer, AutoModelForCausalLM
+from peft import PeftModel
+
+base = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")
+model = PeftModel.from_pretrained(base, "my-support-llm")
+```
+
+## Limitations
+- Hallucination: the model can invent details such as payment methods or support hours.
+- Occasional logic errors (for example, "Log in" in the forgot-password flow).
+- Synthetic, template-style training data and class imbalance (CANCEL has 57 rows, ACCOUNT has 407).
+- Small model and small training sample.
+- The agent uses a rule-based router and a mock order database. It is not an autonomous tool-calling agent.
+- The Gradio prototype has no conversation memory.
+- ROUGE measures word overlap, not factual correctness.
+
+## References
+- Hu et al. (2021), LoRA: Low-Rank Adaptation of Large Language Models, arXiv:2106.09685
+- Qwen2.5-0.5B-Instruct, Hugging Face
+- Bitext Customer Support LLM Chatbot Training Dataset, Hugging Face
